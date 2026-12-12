@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hood · донаты</title>
+    <style>
+      @font-face {
+        font-family: "Hood Display";
+        src: url("/art/display-cyrillic.woff2") format("woff2");
+        unicode-range: U+0400-04FF;
+      }
+      @font-face {
+        font-family: "Hood Display";
+        src: url("/art/display-latin.woff2") format("woff2");
+        unicode-range: U+0000-00FF;
+      }
+      /* OBS browser source: transparent page, the alert floats over the stream. */
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: transparent;
+        overflow: hidden;
+        font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+      }
+      .stage {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+      .alert {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        max-width: 760px;
+        padding: 26px 40px 30px;
+        text-align: center;
+        color: #f3f5f1;
+        border-radius: 28px;
+        background:
+          radial-gradient(90% 70% at 50% 0%, rgba(66, 180, 236, 0.35), transparent 70%),
+          linear-gradient(180deg, rgba(19, 32, 42, 0.96), rgba(9, 12, 15, 0.96));
+        box-shadow:
+          0 0 0 2px rgba(66, 180, 236, 0.55) inset,
+          0 20px 60px -10px rgba(66, 180, 236, 0.6);
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+      }
+      .alert.show {
+        animation: in 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) forwards;
+      }
+      .alert.hide {
+        animation: out 0.5s ease-in forwards;
+      }
+      .alert img {
+        width: 120px;
+        height: 120px;
+        margin-top: -70px;
+        filter: drop-shadow(0 10px 24px rgba(66, 180, 236, 0.7));
+        animation: bob 1.6s ease-in-out infinite;
+      }
+      .who {
+        font-family: "Hood Display", "Arial Narrow", sans-serif;
+        font-size: 44px;
+        line-height: 1.05;
+      }
+      .who b {
+        color: #86d4ff;
+        font-weight: inherit;
+      }
+      .msg {
+        margin-top: 4px;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+      @keyframes in {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes out {
+        to {
+          opacity: 0;
+          transform: translateY(-30px) scale(0.95);
+        }
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-8px) rotate(-4deg);
+        }
+      }
+      .error {
+        position: fixed;
+        left: 16px;
+        bottom: 16px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        color: #fff;
+        background: rgba(200, 40, 40, 0.85);
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage"><div class="alert" id="alert"></div></div>
+    <script>
+      "use strict";
+      const key = new URLSearchParams(location.search).get("k") || "";
+      const box = document.getElementById("alert");
+      const SHOW_MS = 9000;
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      const fmt = (n) => Number(n).toLocaleString("ru-RU");
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      let audio;
+      // A short two-note chime; OBS lets browser sources play sound without a click.
+      function chime() {
+        try {
+          audio = audio || new AudioContext();
+          [659, 988].forEach((f, i) => {
+            const o = audio.createOscillator(),
+              g = audio.createGain(),
+              t = audio.currentTime + i * 0.16;
+            o.frequency.value = f;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+            o.connect(g).connect(audio.destination);
+            o.start(t);
+            o.stop(t + 0.55);
+          });
+        } catch {
+          /* Sound is optional. */
+        }
+      }
+      function problem(text) {
+        let el = document.querySelector(".error");
+        if (!el) document.body.insertAdjacentHTML("beforeend", '<div class="error"></div>'), (el = document.querySelector(".error"));
+        el.textContent = text;
+        el.hidden = !text;
+      }
+      // Read the donation aloud: a Russian system voice if OBS has one, otherwise Google's TTS.
+      function speak(text) {
+        return new Promise((done) => {
+          const stop = setTimeout(done, 25000);
+          const finish = () => (clearTimeout(stop), done());
+          try {
+            const voice = (speechSynthesis.getVoices() || []).find((v) => /^ru/i.test(v.lang));
+            if (voice) {
+              const u = new SpeechSynthesisUtterance(text);
+              u.voice = voice;
+              u.lang = "ru-RU";
+              u.onend = u.onerror = finish;
+              speechSynthesis.speak(u);
+              return;
+            }
+          } catch {
+            /* fall through to audio */
+          }
+          const a = new Audio(
+            "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ru&q=" + encodeURIComponent(text.slice(0, 200)),
+          );
+          a.onended = a.onerror = finish;
+          a.play().catch(finish);
+        });
+      }
+      try {
+        speechSynthesis.getVoices();
+      } catch {
+        /* no speech API */
+      }
+      async function show(d) {
+        box.innerHTML =
+          '<img src="/art/case/coins.webp" alt="">' +
+          '<div class="who">' + esc(d.name) + " · <b>" + fmt(d.amount) + " монет</b></div>" +
+          '<div class="msg">' + esc(d.message) + "</div>";
+        box.className = "alert show";
+        chime();
+        const started = Date.now();
+        if (d.voice) {
+          await wait(700);
+          await speak(d.name.replace(/^@/, "") + " — " + d.amount + " монет. " + d.message);
+        }
+        await wait(Math.max(1500, SHOW_MS - (Date.now() - started)));
+        box.className = "alert hide";
+        await wait(600);
+        box.className = "alert";
+      }
+      async function loop() {
+        for (;;) {
+          try {
+            const r = await fetch("/api/overlay", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ k: key }),
+            });
+            if (r.status === 403) {
+              problem("Неверная ссылка оверлея — скопируйте новую в админке");
+              await wait(30000);
+              continue;
+            }
+            problem("");
+            const d = r.ok ? await r.json() : {};
+            if (d.message) {
+              await show(d);
+              continue;
+            }
+          } catch {
+            /* Network hiccup: try again on the next tick. */
+          }
+          await wait(4000);
+        }
+      }
+      loop();
+    </script>
+  </body>
+</html>

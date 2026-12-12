@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#090c0f" />
+    <meta name="color-scheme" content="dark" />
+    <title>Hood · Зрителям</title>
+    <link rel="preload" href="/art/display-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/art/hood-coin.webp" as="image" />
+    <link rel="stylesheet" href="/style.css" />
+    <script>
+      /* Report front-end failures we can't see on Telegram Desktop. */
+      (function () {
+        var sent = 0;
+        function info() {
+          var w = window.Telegram && window.Telegram.WebApp;
+          return { tg: !!w, init: w ? (w.initData || "").length : -1, platform: w && w.platform, version: w && w.version };
+        }
+        // Telegram Desktop on Windows can inject a broken bridge (chrome.webview missing):
+        // every call to Telegram throws, so swallow those instead of stalling the app.
+        window.hoodGuard = function () {
+        var proxy = window.TelegramWebviewProxy;
+        if (proxy && typeof proxy.postEvent === "function" && !proxy.hoodSafe) {
+          var post = proxy.postEvent;
+          try {
+            proxy.postEvent = function () {
+              try { return post.apply(proxy, arguments); } catch (e) { window.tgBroken = true; window.hoodLog && hoodLog("bridge", e.message); }
+            };
+            proxy.hoodSafe = true;
+          } catch (e) {}
+        }
+        };
+        hoodGuard();
+        window.hoodLog = function (kind, msg) {
+          if (sent++ > 5) return;
+          var body = JSON.stringify({ kind: kind, msg: String(msg).slice(0, 800), info: info(), ua: navigator.userAgent });
+          try {
+            fetch("/api/clientlog", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true });
+          } catch (e) {}
+        };
+        window.addEventListener("error", function (ev) {
+          hoodLog("error", (ev.message || ev.type) + " @" + (ev.filename || (ev.target && (ev.target.src || ev.target.href)) || "") + ":" + (ev.lineno || ""));
+        }, true);
+        window.addEventListener("unhandledrejection", function (ev) {
+          hoodLog("rejection", ev.reason && (ev.reason.stack || ev.reason.message) || ev.reason);
+        });
+        setTimeout(function () {
+          var v = document.getElementById("view");
+          if (!v || v.getAttribute("aria-busy") !== "true") return;
+          var i = info();
+          hoodLog("stuck", JSON.stringify(i));
+          v.removeAttribute("aria-busy");
+          v.innerHTML = '<section class="entrance"><h1>Не удалось загрузить</h1><p>Пришлите этот экран в поддержку: ' +
+            (i.platform || "?") + " " + (i.version || "?") + ", данные " + i.init + '</p><div class="actions"><button class="primary" onclick="location.reload()">Повторить</button></div></section>';
+        }, 15000);
+      })();
+    </script>
+    <script defer src="/telegram-web-app.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <button class="brand" data-go="home" aria-label="Hood, главная">Hood<span>?</span></button>
+        <div class="topbar-end">
+          <button class="top-balance" data-go="history" aria-label="История монет" hidden></button
+          ><button class="profile" data-go="profile" aria-label="Профиль"></button>
+        </div>
+      </header>
+      <main id="view" aria-live="polite" aria-busy="true">
+        <div class="skeleton" aria-label="Загрузка">
+          <i class="sk sk-line"></i><i class="sk sk-title"></i>
+          <i class="sk sk-ticket"></i>
+          <div class="sk-pair"><i class="sk sk-tile"></i><i class="sk sk-tile"></i></div>
+          <i class="sk sk-row"></i><i class="sk sk-row"></i>
+        </div>
+      </main>
+      <p id="feedback" role="status" hidden></p>
+      <nav aria-label="Навигация">
+        <button data-go="home"><span>Главная</span></button
+        ><button data-go="tasks"><span>Задания</span></button
+        ><button data-go="shop"><span>Магазин</span></button
+        ><button data-go="friends"><span>Друзья</span></button>
+      </nav>
+    </div>
+  </body>
+</html>

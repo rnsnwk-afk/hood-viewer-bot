@@ -1,0 +1,53 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/overlay",
+      "destination": "/api/index?route=/api/overlay"
+    },
+    {
+      "source": "/api/clientlog",
+      "destination": "/api/index?route=/api/clientlog"
+    },
+    {
+      "source": "/api/status",
+      "destination": "/api/index?route=/api/status"
+    },
+    {
+      "source": "/api/kick/connect",
+      "destination": "/api/index?route=/api/kick/connect"
+    },
+    {
+      "source": "/oauth/kick/callback",
+      "destination": "/api/index?route=/oauth/kick/callback"
+    },
+    {
+      "source": "/api/telegram",
+      "destination": "/api/index?route=/api/telegram"
+    },
+    {
+      "source": "/api/kick/events",
+      "destination": "/api/index?route=/api/kick/events"
+    },
+    {
+      "source": "/api/app",
+      "destination": "/api/index?route=/api/app"
+    },
+    {
+      "source": "/api/partner",
+      "destination": "/api/index?route=/api/partner"
+    },
+    {
+      "source": "/api/jobs",
+      "destination": "/api/index?route=/api/jobs"
+    }
+  ],
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "schema.sql",
+      "maxDuration": 60
+    }
+  }
+}

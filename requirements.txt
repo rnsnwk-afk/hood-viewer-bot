@@ -1,0 +1,5 @@
+aiohttp>=3.12,<4
+python-dotenv>=1,<2
+
+psycopg[binary]>=3.2,<4
+cryptography>=45,<51

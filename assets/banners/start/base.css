@@ -1,0 +1,8 @@
+@font-face{font-family:HD;src:url("../../../public/art/display-latin.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:HD;src:url("../../../public/art/display-cyrillic.woff2") format("woff2");font-weight:100 900;unicode-range:U+0400-045F,U+2116}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden;background:#090c0f}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f3f5f1;position:relative}
+.d{font-family:HD,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.coin{position:absolute;background:url("../../../public/art/hood-coin.webp") center/contain no-repeat}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}

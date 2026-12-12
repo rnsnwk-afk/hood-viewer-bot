@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Hood Display";src:url("../public/art/display-cyrillic.woff2") format("woff2");font-weight:100 900;unicode-range:U+0400-04FF}
+@font-face{font-family:"Hood Display";src:url("../public/art/display-latin.woff2") format("woff2");font-weight:100 900;unicode-range:U+0000-00FF}
+*{box-sizing:border-box;margin:0}
+html,body{width:2560px;height:1440px;overflow:hidden}
+body{position:relative;font-family:"DejaVu Sans",system-ui,sans-serif;color:#f3f5f1;
+  background:
+    radial-gradient(40% 55% at 74% 52%,rgba(40,110,255,.35),transparent 70%),
+    radial-gradient(60% 45% at 20% 0%,rgba(66,180,236,.18),transparent 70%),
+    #05070a}
+.rays{position:absolute;left:76%;top:54%;width:2600px;height:2600px;transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg,rgba(66,140,255,.09) 0 6deg,transparent 6deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 10%,transparent 55%);mask:radial-gradient(circle,#000 10%,transparent 55%)}
+.gift{position:absolute;right:40px;top:170px;width:1120px;height:1120px;mix-blend-mode:screen}
+.text{position:absolute;left:170px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:34px;width:1300px}
+.kicker{font-weight:700;font-size:46px;letter-spacing:.3em;color:#86d4ff}
+.title{font-family:"Hood Display",sans-serif;font-weight:800;font-size:240px;line-height:.92;letter-spacing:-.01em}
+.title b{display:block;color:#42b4ec;font-weight:inherit}
+.chips{display:flex;gap:26px;margin-top:20px}
+.chip{display:flex;align-items:center;gap:18px;padding:22px 40px;border-radius:999px;font-family:"Hood Display",sans-serif;font-weight:700;font-size:58px;
+  background:rgba(66,180,236,.1);box-shadow:0 0 0 3px rgba(66,180,236,.45) inset}
+.chip.go{color:#53fc18;background:rgba(83,252,24,.1);box-shadow:0 0 0 3px rgba(83,252,24,.55) inset,0 0 70px -10px rgba(83,252,24,.6)}
+.chip img{width:66px;height:66px}
+.spark{position:absolute;width:14px;height:14px;border-radius:50%;background:#bfe9ff;box-shadow:0 0 24px 8px rgba(120,190,255,.7)}
+</style>
+</head>
+<body>
+<div class="rays"></div>
+<img class="gift" src="gift.jpg" alt="">
+<span class="spark" style="left:1420px;top:300px"></span>
+<span class="spark" style="left:2440px;top:1180px;width:10px;height:10px"></span>
+<span class="spark" style="left:1500px;top:1190px;width:10px;height:10px"></span>
+<div class="text">
+  <div class="kicker">HOOD · ДЛЯ ЗРИТЕЛЕЙ</div>
+  <div class="title">РОЗЫГРЫШ<b>ПРИЗОВ</b></div>
+  <div class="chips">
+    <span class="chip"><img src="../public/art/hood-coin.webp" alt="">Монеты</span>
+    <span class="chip">NFT</span>
+    <span class="chip go">Premium</span>
+  </div>
+</div>
+</body>
+</html>

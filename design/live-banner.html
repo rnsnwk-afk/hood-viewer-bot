@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Hood Display";src:url("../public/art/display-cyrillic.woff2") format("woff2");font-weight:100 900;unicode-range:U+0400-04FF}
+@font-face{font-family:"Hood Display";src:url("../public/art/display-latin.woff2") format("woff2");font-weight:100 900;unicode-range:U+0000-00FF}
+*{box-sizing:border-box;margin:0}
+html,body{width:2560px;height:1440px;overflow:hidden}
+body{position:relative;font-family:"DejaVu Sans",system-ui,sans-serif;color:#f3f5f1;
+  background:
+    radial-gradient(60% 45% at 50% 0%,rgba(66,180,236,.22),transparent 70%),
+    radial-gradient(45% 35% at 50% 100%,rgba(83,252,24,.16),transparent 70%),
+    #07090c}
+.kicker{position:absolute;top:120px;width:100%;text-align:center;font-weight:700;font-size:44px;letter-spacing:.32em;color:#86d4ff}
+.title{position:absolute;top:200px;width:100%;text-align:center;font-family:"Hood Display",sans-serif;font-size:230px;font-weight:800;line-height:1;letter-spacing:-.01em}
+.title b{color:#42b4ec;font-weight:inherit}
+.live{position:absolute;top:520px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:26px;
+  padding:22px 54px;border-radius:999px;background:rgba(83,252,24,.1);box-shadow:0 0 0 3px rgba(83,252,24,.55) inset,0 0 80px -10px rgba(83,252,24,.55);
+  font-family:"Hood Display",sans-serif;font-size:72px;font-weight:700;color:#53fc18;letter-spacing:.06em}
+.dot{width:38px;height:38px;border-radius:50%;background:#53fc18;box-shadow:0 0 0 12px rgba(83,252,24,.22),0 0 40px #53fc18}
+.cards{position:absolute;top:770px;left:190px;right:190px;display:grid;grid-template-columns:repeat(3,1fr);gap:56px}
+.card{height:500px;padding:56px;border-radius:44px;display:flex;flex-direction:column;justify-content:space-between;
+  background:radial-gradient(70% 50% at 85% 0%,rgba(66,180,236,.2),transparent 70%),linear-gradient(180deg,#141a21,#0d1116);
+  box-shadow:0 0 0 2px rgba(66,180,236,.35) inset,0 30px 80px -30px rgba(0,0,0,.9)}
+.card:nth-child(2){transform:translateY(-26px);box-shadow:0 0 0 2px rgba(66,180,236,.6) inset,0 30px 80px -30px rgba(66,180,236,.4)}
+.ico{width:150px;height:150px;border-radius:36px;display:grid;place-items:center;background:rgba(66,180,236,.1);box-shadow:0 0 0 2px rgba(66,180,236,.35) inset}
+.ico svg{width:78px;height:78px;stroke:#86d4ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-family:"Hood Display",sans-serif;font-size:96px;line-height:1;font-weight:800}
+.card p{margin-top:16px;font-size:44px;line-height:1.25;color:#a9b3bb}
+.coin{position:absolute;width:300px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
+.c1{left:120px;top:140px;width:230px;filter:blur(6px) brightness(.7);transform:rotate(-20deg)}
+.c2{right:70px;top:50px;width:250px;transform:rotate(16deg)}
+</style>
+</head>
+<body>
+<img class="coin c1" src="../public/art/hood-coin.webp" alt="">
+<img class="coin c2" src="../public/art/hood-coin.webp" alt="">
+<div class="kicker">HOOD · МОНЕТЫ ЗА ЭФИРЫ</div>
+<div class="title">СТРИМ <b>НАЧАЛСЯ</b></div>
+<div class="live"><span class="dot"></span>В ЭФИРЕ НА KICK</div>
+<div class="cards">
+  <div class="card">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+    <div><h3>ЧАТ</h3><p>Пишите — монеты каждые 10 минут</p></div>
+  </div>
+  <div class="card">
+    <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div>
+    <div><h3>РОЗЫГРЫШИ</h3><p>Призы прямо на стриме</p></div>
+  </div>
+  <div class="card">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></div>
+    <div><h3>КЕЙСЫ</h3><p>Тратьте монеты в магазине</p></div>
+  </div>
+</div>
+</body>
+</html>

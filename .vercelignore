@@ -1,0 +1,13 @@
+.env*
+.vercel
+.playwright-mcp
+.venv
+**/__pycache__
+*.sqlite3*
+README.md
+test_*.py
+
+.ruff_cache/
+
+checks/
+assets/
