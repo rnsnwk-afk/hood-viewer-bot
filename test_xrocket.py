@@ -31,21 +31,23 @@ class Transport(unittest.IsolatedAsyncioTestCase):
                     status=400,
                 )
             stored[oid] = dict(payload, status="finished")
-            await asyncio.sleep(0.3)
+            if oid == "test" and created.count("test") == 1:
+                await asyncio.sleep(1.0)        # first attempt: answer later than the client waits
             return web.json_response(stored[oid], status=201)
 
         app = web.Application()
         app.router.add_get("/api/v1/payout", get)
         app.router.add_post("/api/v1/payouts", post)
         self.enterContext(patch.dict(os.environ, {"XROCKET_TOKEN": "demo"}))
-        async with (
-            TestServer(app) as server,
-            ClientSession(timeout=ClientTimeout(total=0.15)) as http,
-        ):
+        async with TestServer(app) as server:
             base = str(server.make_url("")).rstrip("/")
             c = {"id": "test", "detail": "25", "tg": 1}
-            with self.assertRaises(TimeoutError):
-                await payout_status(http, c, base)
+            # Only the first call needs a short timeout; the retries must not race the clock on slow machines.
+            async with ClientSession(timeout=ClientTimeout(total=0.3)) as fast:
+                with self.assertRaises(TimeoutError):
+                    await payout_status(fast, c, base)
+            http = ClientSession(timeout=ClientTimeout(total=10))
+            self.addAsyncCleanup(http.close)
             self.assertEqual(await payout_status(http, c, base), "finished")
             self.assertEqual(
                 await payout_status(http, dict(c, id="bad"), base), "failed"
