@@ -1,5 +1,7 @@
 # Кабинет зрителя Hood
 
+[![tests](https://github.com/rnsnwk-afk/hood-viewer-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/hood-viewer-bot/actions/workflows/tests.yml)
+
 [Бот HoodhqApp](https://t.me/HoodhqApp) открывает [production Mini App](https://kick-puce.vercel.app). Внешний браузер показывает приглашение в Telegram. Для доступа к кабинету требуется подписанный Telegram `initData`. Kick нужен для наград за эфир, фоллоу и обмена баллов. Telegram-задания, запуск партнёра и магазин привязки Kick не требуют.
 
 ## Работа с телефона через Termux
