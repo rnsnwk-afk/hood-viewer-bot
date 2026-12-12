@@ -1,6 +1,21 @@
-# Кабинет зрителя Hood
+<div align="center">
+
+# Hood · Магазин наград
+
+**Кабинет зрителя Hood: награды, экономика и выплаты, работает с телефона через Termux**
 
 [![tests](https://github.com/rnsnwk-afk/hood-viewer-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/hood-viewer-bot/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python%203.11+-3776AB?logo=python&logoColor=white)
+![aiohttp](https://img.shields.io/badge/aiohttp-2C5BB4?logo=aiohttp&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+</div>
+
+<p align="center"><img src="assets/banners/start/neon-1280x720.png" width="720" alt="Hood · Магазин наград"></p>
+
+## О проекте
 
 [Бот HoodhqApp](https://t.me/HoodhqApp) открывает [production Mini App](https://kick-puce.vercel.app). Внешний браузер показывает приглашение в Telegram. Для доступа к кабинету требуется подписанный Telegram `initData`. Kick нужен для наград за эфир, фоллоу и обмена баллов. Telegram-задания, запуск партнёра и магазин привязки Kick не требуют.
 
