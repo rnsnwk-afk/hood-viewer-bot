@@ -1,25 +1,26 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(max-width: 576px)" srcset="docs/readme/compact.svg">
+    <img src="docs/readme/cover.svg" width="100%" alt="Hood · Магазин наград — Награды для зрителей">
+  </picture>
+</p>
 
-# Hood · Магазин наград
+<p align="center">
+  <a href="#start"><img src="docs/readme/start-violet.svg" alt="Запуск" width="112"></a> &nbsp;
+  <a href="https://github.com/rnsnwk-afk/hood-viewer-bot/archive/refs/heads/main.zip"><img src="docs/readme/zip.svg" alt="Скачать ZIP" width="147"></a>
+</p>
 
-**Кабинет зрителя Hood: награды, экономика и выплаты, работает с телефона через Termux**
+<p align="center"><strong>Кабинет зрителя Hood: награды, экономика и выплаты, работает с телефона через Termux</strong></p>
 
-[![tests](https://github.com/rnsnwk-afk/hood-viewer-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/hood-viewer-bot/actions/workflows/tests.yml)
-![Python](https://img.shields.io/badge/Python%203.11+-3776AB?logo=python&logoColor=white)
-![aiohttp](https://img.shields.io/badge/aiohttp-2C5BB4?logo=aiohttp&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
-![License: MIT](https://img.shields.io/badge/license-MIT-green)
+<p align="center"><sub>Python · aiohttp · PostgreSQL · SQLite · <a href="LICENSE">MIT</a></sub></p>
 
-</div>
-
-<p align="center"><img src="assets/banners/start/neon-1280x720.png" width="720" alt="Hood · Магазин наград"></p>
-
-## О проекте
+## <a><img src="docs/readme/chest.svg" width="35" alt="" align="absmiddle"></a>О проекте
 
 [Бот HoodhqApp](https://t.me/HoodhqApp) открывает [production Mini App](https://kick-puce.vercel.app). Внешний браузер показывает приглашение в Telegram. Для доступа к кабинету требуется подписанный Telegram `initData`. Kick нужен для наград за эфир, фоллоу и обмена баллов. Telegram-задания, запуск партнёра и магазин привязки Kick не требуют.
 
-## Работа с телефона через Termux
+<a id="start"></a>
+
+## <a><img src="docs/readme/terminal.svg" width="35" alt="" align="absmiddle"></a>Работа с телефона через Termux
 
 На этом устройстве проект находится в Ubuntu по адресу `/root/kick`. Из Termux войдите в установленный дистрибутив. Если терминал уже показывает приглашение Ubuntu, начните с `cd`.
 
@@ -140,6 +141,17 @@ unset JOBS_SECRET
 
 В тестовом денежном кейсе результат равномерно выбирается от одного цента до заданного максимума. Такая модель служит для проверки интерфейса и учёта. Вероятности и реальные условия выдачи владелец определяет до запуска.
 
+<details>
+<summary>Баннер проекта</summary>
+
+<p align="center"><img src="assets/banners/start/neon-1280x720.png" width="720" alt="Hood · Магазин наград"></p>
+
+</details>
+
 ---
 
-<p align="center">Автор: <b>severom</b> · нужен похожий бот? Пишите в Telegram <a href="https://t.me/cunemu"><b>@cunemu</b></a></p>
+<p align="center">
+  <a href="https://t.me/cunemu"><img src="docs/readme/dm-violet.svg" alt="Написать в Telegram" width="222"></a>
+</p>
+
+[![tests](https://github.com/rnsnwk-afk/hood-viewer-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/hood-viewer-bot/actions/workflows/tests.yml) · [Портфолио severom](https://github.com/rnsnwk-afk) · [Лицензия](LICENSE)
